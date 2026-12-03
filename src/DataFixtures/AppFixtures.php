@@ -1,0 +1,126 @@
+<?php
+
+namespace App\DataFixtures;
+use App\Entity\Categorie;
+use App\Entity\Materiel;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Persistence\ObjectManager;
+
+class AppFixtures extends Fixture
+{
+    public function load(ObjectManager $manager): void
+    {
+        $informatique = new Categorie();
+        $informatique->setNom('informatique');
+
+        $audiovisuel = new Categorie();
+        $audiovisuel->setNom('audiovisuel');
+
+        $electronique = new Categorie();
+        $electronique -> setNom('electronique');
+
+        $livre = new Categorie();
+        $livre->setNom('livre');
+
+
+        $categories = [
+            $informatique,
+            $audiovisuel,
+            $electronique,
+            $livre
+        ];
+
+
+        foreach ($categories as $categorie) {
+            $manager->persist($categorie);
+        }
+
+        $materiels = [
+            [
+                'nom' => 'Ordinateur portable',
+                'reference' => 'MAT-0001',
+                'description' => 'Ordinateur portable pour les cours',
+                'date' => new \DateTimeImmutable('2025-01-15'),
+                'categorie' => $informatique
+            ],
+            [
+                'nom' => 'Souris sans fil',
+                'reference' => 'MAT-0002',
+                'description' => null,
+                'date' => new \DateTimeImmutable('2025-02-10'),
+                'categorie' => $informatique
+            ],
+            [
+                'nom' => 'Clavier',
+                'reference' => 'MAT-0003',
+                'description' => 'Clavier USB',
+                'date' => null,
+                'categorie' => $informatique
+            ],
+            [
+                'nom' => 'Vidéoprojecteur',
+                'reference' => 'MAT-0004',
+                'description' => 'Vidéoprojecteur de salle',
+                'date' => new \DateTimeImmutable('2024-09-01'),
+                'categorie' => $audiovisuel
+            ],
+            [
+                'nom' => 'Appareil photo',
+                'reference' => 'MAT-0005',
+                'description' => null,
+                'date' => null,
+                'categorie' => $audiovisuel
+            ],
+            [
+                'nom' => 'Kits Arduino',
+                'reference' => 'MAT-0006',
+                'description' => null,
+                'date' => new \DateTimeImmutable('2025-03-20'),
+                'categorie' => $electronique
+            ],
+            [
+                'nom' => 'Outils d assemblage',
+                'reference' => 'MAT-0007',
+                'description' => 'pince, fer à souder',
+                'date' => null,
+                'categorie' => $electronique
+            ],
+            [
+                'nom' => 'Instrument de test',
+                'reference' => 'MAT-0008',
+                'description' => 'multimètre',
+                'date' => new \DateTimeImmutable('2025-04-12'),
+                'categorie' => $electronique
+            ],
+            [
+                'nom' => 'TP info',
+                'reference' => 'MAT-0009',
+                'description' => null,
+                'date' => new \DateTimeImmutable('2024-08-25'),
+                'categorie' => $livre
+            ],
+            [
+                'nom' => 'histoire de l info',
+                'reference' => 'MAT-0010',
+                'description' => null,
+                'date' => null,
+                'categorie' => $livre
+            ]
+        ];
+
+        foreach ($materiels as $donnees) {
+            $materiel = new Materiel();
+
+            $materiel->setNom($donnees['nom']);
+            $materiel->setReference($donnees['reference']);
+            $materiel->setDescription($donnees['description']);
+            $materiel->setDateAchat($donnees['date']);
+            $materiel->setCategorie($donnees['categorie']);
+
+            $manager->persist($materiel);
+        }
+
+
+        $manager->flush();
+    }
+}

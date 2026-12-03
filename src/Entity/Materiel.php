@@ -17,7 +17,7 @@ class Materiel
     #[ORM\Column(length: 100)]
     private ?string $nom = null;
 
-    #[ORM\Column(length: 8)]
+    #[ORM\Column(length: 8, unique:true )]
     private ?string $reference = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
