@@ -1,0 +1,27 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail du matériel - GestMat{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h1>{{ materiel.nom }}</h1>
+
+    <p><strong>Référence :</strong> {{ materiel.reference }}</p>
+    <p><strong>Catégorie :</strong> {{ materiel.categorie.nom }}</p>
+
+    <p><strong>Date d'achat :</strong>
+        {{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Inconnue' }}
+    </p>
+
+    <p><strong>Description :</strong>
+        {{ materiel.description ?: 'Aucune description.' }}
+    </p>
+
+    <a href="{{ path('app_materiel') }}" class="btn btn-secondary">
+        Retour au catalogue
+    </a>
+
+</div>
+{% endblock %}
