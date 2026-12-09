@@ -2,6 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Materiel;
+use App\Form\MaterielType;
+use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\MaterielRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -55,5 +58,56 @@ final class MaterielController extends AbstractController
             'categorie' => $categorie,
             'materiels' => $categorie->getMateriels(),
         ]);
+    }
+
+    #[Route('/materiels/ajouter', name: 'app_materiel_new')]
+    public function new(Request $request, EntityManagerInterface $em): Response
+    {
+         $materiel = new Materiel();
+        $form = $this->createForm(MaterielType::class, $materiel);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+        $em->flush();
+        $this->addFlash('success', 'Le materiel à été ajouté avec succès');
+        return $this->redirectToRoute('app_materiel');
+        }
+        return $this->render('materiel/nex.html.twig', [
+        'form' => $form,
+        ]);
+    }  
+
+
+    #[Route('/materiels/{id}/modifier', name: 'app_materiel_edit')]
+    public function edit(Materiel $materiel,Request $request, EntityManagerInterface $em): Response
+    {
+        $form = $this->createForm(MaterielType::class, $materiel);
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
+        $em->flush();
+        $this->addFlash('success', 'Le materiel à été modifier avec succès');
+        return $this->redirectToRoute('app_materiel');
+        }
+        return $this->render('materiel/edit.html.twig', [
+        'form' => $form,
+        'materiel' => $materiel,
+        ]);
+    } 
+
+    #[Route('/{id}/supprimer', name: 'app_materiel_delete', methods: ['POST'])]
+    
+    public function delete(Request $request,EntityManagerInterface $em): Response
+    {
+        $jeton = $request->getPayload()->getString('_token');
+
+        if ($this->isCsrfTokenValid('delete' . $materiel->getId(), $jeton)) {
+        $em->remove($materiel);
+        $em->flush();
+        $this->addFlash('success', 'Le materiel a été supprimé.');
+
+        } else {
+        $this->addFlash('danger', 'Jeton invalide : le materiel n\'a pas été supprimé.');
+        }
+
+        return $this->redirectToRoute('app_materiel');
     }
 }

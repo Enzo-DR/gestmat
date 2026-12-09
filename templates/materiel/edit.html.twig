@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Modifier un matériel</h1>
+
+    {{ include('materiel/_form.html.twig', {
+        button_label: 'Modifier'
+    }) }}
+</div>
+{% endblock %}

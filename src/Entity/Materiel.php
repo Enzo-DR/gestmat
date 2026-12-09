@@ -7,27 +7,41 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: MaterielRepository::class)]
+#[UniqueEntity(
+    fields: ['reference'],
+    message: 'Cette valeur est déjà utilisée.'
+)]
 class Materiel
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
-
+    #[Assert\NotBlank]
     #[ORM\Column(length: 100)]
     private ?string $nom = null;
 
     #[ORM\Column(length: 8, unique:true )]
+    #[Assert\NotBlank]
+    #[Assert\Regex(
+    pattern: '/^MAT-\d{4}$/',
+    message: 'La référence doit respecter le format MAT-0000.'
+)]
     private ?string $reference = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
     #[ORM\Column(type: Types::DATE_IMMUTABLE, nullable: true)]
+    #[Assert\LessThanOrEqual(
+    'today',
+    message: "La date d'achat ne peut pas être dans le futur."
+)]
     private ?\DateTimeImmutable $dateAchat = null;
 
     #[ORM\ManyToOne(inversedBy: 'materiels')]
     #[ORM\JoinColumn(nullable: false)]
+    #[Assert\NotNull]
     private ?Categorie $categorie = null;
 
     public function getId(): ?int

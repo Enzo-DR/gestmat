@@ -8,6 +8,10 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: CategorieRepository::class)]
+#[UniqueEntity(
+    fields: ['nom'],
+    message: 'Cette catégorie existe déjà.'
+)]
 class Categorie
 {
     #[ORM\Id]
@@ -15,7 +19,12 @@ class Categorie
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 50)]
+    #[Assert\NotBlank]
+    #[Assert\Length(
+        max: 50,
+        maxMessage: 'Le nom ne peut pas dépasser 50 caractères.'
+    )]
+    #[ORM\Column(length: 50, unique: true)]
     private ?string $nom = null;
 
     /**
