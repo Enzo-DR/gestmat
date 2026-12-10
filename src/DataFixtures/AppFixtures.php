@@ -1,15 +1,24 @@
 <?php
 
 namespace App\DataFixtures;
+
 use App\Entity\Categorie;
 use App\Entity\Materiel;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
 {
+    public function __construct(
+        private UserPasswordHasherInterface $passwordHasher
+    ) {
+    }
+
     public function load(ObjectManager $manager): void
     {
+        // Création des catégories
         $informatique = new Categorie();
         $informatique->setNom('informatique');
 
@@ -17,11 +26,10 @@ class AppFixtures extends Fixture
         $audiovisuel->setNom('audiovisuel');
 
         $electronique = new Categorie();
-        $electronique -> setNom('electronique');
+        $electronique->setNom('electronique');
 
         $livre = new Categorie();
         $livre->setNom('livre');
-
 
         $categories = [
             $informatique,
@@ -30,11 +38,11 @@ class AppFixtures extends Fixture
             $livre
         ];
 
-
         foreach ($categories as $categorie) {
             $manager->persist($categorie);
         }
 
+        // Création des matériels
         $materiels = [
             [
                 'nom' => 'Ordinateur portable',
@@ -120,6 +128,37 @@ class AppFixtures extends Fixture
             $manager->persist($materiel);
         }
 
+     
+        $utilisateurs = [
+            [
+                'email' => 'admin@gestmat.fr',
+                'roles' => ['ROLE_ADMIN']
+            ],
+            [
+                'email' => 'gestion@gestmat.fr',
+                'roles' => ['ROLE_GESTIONNAIRE']
+            ],
+            [
+                'email' => 'eleve@gestmat.fr',
+                'roles' => []
+            ],
+            [
+                'email' => 'eleve2@gestmat.fr',
+                'roles' => []
+            ]
+        ];
+
+        foreach ($utilisateurs as $donnees) {
+            $user = new User();
+
+            $user->setEmail($donnees['email']);
+            $user->setRoles($donnees['roles']);
+            $user->setPassword(
+                $this->passwordHasher->hashPassword($user, 'motdepasse')
+            );
+
+            $manager->persist($user);
+        }
 
         $manager->flush();
     }

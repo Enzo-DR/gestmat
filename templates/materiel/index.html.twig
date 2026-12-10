@@ -25,6 +25,12 @@
         </div>
     </form>
 
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+    <a href="{{ path('app_materiel_new') }}" class="btn btn-success">
+        Ajouter un matériel
+    </a>
+    {% endif %}
+
     <p>{{ nombreResultats }} résultat(s)</p>
 
     {# Tableau du catalogue #}

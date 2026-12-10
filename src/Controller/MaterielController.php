@@ -93,7 +93,7 @@ final class MaterielController extends AbstractController
         ]);
     } 
 
-    #[Route('/{id}/supprimer', name: 'app_materiel_delete', methods: ['POST'])]
+    #[Route('/materiels/{id}/supprimer', name: 'app_materiel_delete', methods: ['POST'])]
     
     public function delete(Request $request,EntityManagerInterface $em): Response
     {

@@ -36,13 +36,17 @@
         value="{{ csrf_token('delete' ~ materiel.id) }}"
     >
 
-    <button class="btn btn-danger">
-        Supprimer
-    </button>
-</form>
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+    <a href="{{ path('app_materiel_edit', {id: materiel.id}) }}"
+       class="btn btn-warning">
+        Modifier
+    </a>
 
-<a href="{{ path('app_materiel_edit', {id: materiel.id}) }}"
-   class="btn btn-warning">
-    Modifier
-</a>
+    <form method="post"
+          action="{{ path('app_materiel_delete', {id: materiel.id}) }}">
+        <input type="hidden" name="_token"
+               value="{{ csrf_token('delete' ~ materiel.id) }}">
+        <button class="btn btn-danger">Supprimer</button>
+    </form>
+    {% endif %}
 {% endblock %}

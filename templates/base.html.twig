@@ -41,8 +41,32 @@
                     <a class="nav-link" href="{{ path('app_materiel') }}">
                         Matériels
                     </a>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_categorie_index') }}">
+                            Gestion des catégories
+                        </a>
+                    {% endif %}
+
                 </div>
             </div>
+
+            
+
+            {% if app.user %}
+                <span class="navbar-text me-3">
+                    {{ app.user.userIdentifier }}
+                </span>
+
+                <a href="{{ path('app_logout') }}" class="btn btn-outline-danger">
+                    Déconnexion
+                </a>
+            {% else %}
+                <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                    Connexion
+                </a>
+            {% endif %}
+
+
         </nav>
 
         <main class="container mt-4">
