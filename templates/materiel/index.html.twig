@@ -1,4 +1,3 @@
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Catalogue du matériel - GestMat{% endblock %}
@@ -26,9 +25,9 @@
     </form>
 
     {% if is_granted('ROLE_GESTIONNAIRE') %}
-    <a href="{{ path('app_materiel_new') }}" class="btn btn-success">
-        Ajouter un matériel
-    </a>
+        <a href="{{ path('app_materiel_new') }}" class="btn btn-success">
+            Ajouter un matériel
+        </a>
     {% endif %}
 
     <p>{{ nombreResultats }} résultat(s)</p>
@@ -40,6 +39,7 @@
                 <th>Référence</th>
                 <th>Nom</th>
                 <th>Catégorie</th>
+                <th>Disponibilité</th>
             </tr>
         </thead>
 
@@ -59,16 +59,22 @@
                             {{ materiel.categorie.nom }}
                         </a>
                     </td>
+
+                    <td>
+                        {% if materiel.estDisponible %}
+                            <span class="badge bg-success">Disponible</span>
+                        {% else %}
+                            <span class="badge bg-danger">Emprunté</span>
+                        {% endif %}
+                    </td>
                 </tr>
             {% else %}
                 <tr>
-                    <td colspan="3">Aucun matériel trouvé.</td>
+                    <td colspan="4">Aucun matériel trouvé.</td>
                 </tr>
             {% endfor %}
         </tbody>
     </table>
 
 </div>
-
 {% endblock %}
-

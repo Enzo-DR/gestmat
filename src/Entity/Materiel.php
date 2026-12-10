@@ -3,8 +3,12 @@
 namespace App\Entity;
 
 use App\Repository\MaterielRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: MaterielRepository::class)]
 #[UniqueEntity(
@@ -43,6 +47,17 @@ class Materiel
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull]
     private ?Categorie $categorie = null;
+
+    /**
+     * @var Collection<int, Pret>
+     */
+    #[ORM\OneToMany(targetEntity: Pret::class, mappedBy: 'materiel')]
+    private Collection $prets;
+
+    public function __construct()
+    {
+        $this->prets = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -105,6 +120,48 @@ class Materiel
     public function setCategorie(?Categorie $categorie): static
     {
         $this->categorie = $categorie;
+
+        return $this;
+    }
+
+
+    public function estDisponible(): bool
+    {
+        foreach ($this->prets as $pret) {
+            if ($pret->getDateRetour() === null) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * @return Collection<int, Pret>
+     */
+    public function getPrets(): Collection
+    {
+        return $this->prets;
+    }
+
+    public function addPret(Pret $pret): static
+    {
+        if (!$this->prets->contains($pret)) {
+            $this->prets->add($pret);
+            $pret->setMateriel($this);
+        }
+
+        return $this;
+    }
+
+    public function removePret(Pret $pret): static
+    {
+        if ($this->prets->removeElement($pret)) {
+            // set the owning side to null (unless already changed)
+            if ($pret->getMateriel() === $this) {
+                $pret->setMateriel(null);
+            }
+        }
 
         return $this;
     }

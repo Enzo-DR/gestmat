@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -26,7 +25,8 @@
         {% endif %}
     </head>
 
-    <body>
+    <body class="d-flex flex-column min-vh-100">
+
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
             <div class="container">
                 <a class="navbar-brand" href="{{ path('app_home') }}">
@@ -41,47 +41,43 @@
                     <a class="nav-link" href="{{ path('app_materiel') }}">
                         Matériels
                     </a>
+
                     {% if is_granted('ROLE_ADMIN') %}
-                        <a href="{{ path('app_categorie_index') }}">
+                        <a class="nav-link" href="{{ path('app_categorie_index') }}">
                             Gestion des catégories
                         </a>
                     {% endif %}
-
                 </div>
+
+                {% if app.user %}
+                    <a href="{{ path('app_mes_prets') }}" class="nav-link">
+                        Mes prêts
+                    </a>
+
+                    <span class="navbar-text me-3">
+                        {{ app.user.userIdentifier }}
+                    </span>
+
+                    <a href="{{ path('app_logout') }}" class="btn btn-outline-danger">
+                        Déconnexion
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
+                        Connexion
+                    </a>
+                {% endif %}
             </div>
-
-            
-
-            {% if app.user %}
-                <span class="navbar-text me-3">
-                    {{ app.user.userIdentifier }}
-                </span>
-
-                <a href="{{ path('app_logout') }}" class="btn btn-outline-danger">
-                    Déconnexion
-                </a>
-            {% else %}
-                <a href="{{ path('app_login') }}" class="btn btn-outline-primary">
-                    Connexion
-                </a>
-            {% endif %}
-
-
         </nav>
 
-        <main class="container mt-4">
-            {% block body %}
-            {% for message in app.flashes('success') %}
-                <div class="alert alert-success">
-                    {{ message }}
-                </div>
-{% endfor %}{% endblock %}
+        <main class="container mt-4 flex-grow-1">
+            {% block body %}{% endblock %}
         </main>
 
-    <footer class="bg-dark text-white text-center p-3 mt-5">
-            GestMat · Lycée {{ 'now'|date('Y') }}
-    </footer>
+        <footer class="mt-auto bg-dark text-white">
+            <div class="container text-center py-3">
+                GestMat · Lycée © {{ "now"|date("Y") }}
+            </div>
+        </footer>
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

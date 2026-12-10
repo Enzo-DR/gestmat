@@ -5,6 +5,7 @@ namespace App\DataFixtures;
 use App\Entity\Categorie;
 use App\Entity\Materiel;
 use App\Entity\User;
+use App\Entity\Pret;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -18,7 +19,7 @@ class AppFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        // Création des catégories
+        
         $informatique = new Categorie();
         $informatique->setNom('informatique');
 
@@ -115,7 +116,7 @@ class AppFixtures extends Fixture
                 'categorie' => $livre
             ]
         ];
-
+        $materielsCrees = [];
         foreach ($materiels as $donnees) {
             $materiel = new Materiel();
 
@@ -126,6 +127,7 @@ class AppFixtures extends Fixture
             $materiel->setCategorie($donnees['categorie']);
 
             $manager->persist($materiel);
+            $materielsCrees[$donnees['reference']] = $materiel;
         }
 
      
@@ -147,7 +149,7 @@ class AppFixtures extends Fixture
                 'roles' => []
             ]
         ];
-
+        $utilisateursCrees = [];
         foreach ($utilisateurs as $donnees) {
             $user = new User();
 
@@ -158,8 +160,36 @@ class AppFixtures extends Fixture
             );
 
             $manager->persist($user);
+            $utilisateursCrees[$donnees['email']] = $user;
         }
 
-        $manager->flush();
+            $pret1 = new Pret();
+            $pret1->setMateriel($materielsCrees['MAT-0001']);
+            $pret1->setEmprunteur($utilisateursCrees['eleve@gestmat.fr']);
+            $pret1->setDateDebut(new \DateTimeImmutable('-10 days'));
+            $pret1->setDateRetourPrevue(new \DateTimeImmutable('-5 days'));
+            $pret1->setDateRetour(new \DateTimeImmutable('-4 days'));
+
+            $manager->persist($pret1);
+
+
+            $pret2 = new Pret();
+            $pret2->setMateriel($materielsCrees['MAT-0002']);
+            $pret2->setEmprunteur($utilisateursCrees['eleve2@gestmat.fr']);
+            $pret2->setDateDebut(new \DateTimeImmutable('-2 days'));
+            $pret2->setDateRetourPrevue(new \DateTimeImmutable('+5 days'));
+
+            $manager->persist($pret2);
+
+
+            $pret3 = new Pret();
+            $pret3->setMateriel($materielsCrees['MAT-0003']);
+            $pret3->setEmprunteur($utilisateursCrees['eleve@gestmat.fr']);
+            $pret3->setDateDebut(new \DateTimeImmutable('-8 days'));
+            $pret3->setDateRetourPrevue(new \DateTimeImmutable('-2 days'));
+
+            $manager->persist($pret3);
+
+            $manager->flush();
     }
 }

@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prêter un matériel{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <h1>Prêter un matériel</h1>
+
+        <p>Matériel : {{ materiel.nom }}</p>
+        <p>Référence : {{ materiel.reference }}</p>
+
+        {{ form_start(form) }}
+            {{ form_row(form.emprunteur) }}
+            {{ form_row(form.dateRetourPrevue) }}
+
+            <button type="submit" class="btn btn-primary">
+                Enregistrer le prêt
+            </button>
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_materiel_show', {id: materiel.id}) }}"
+           class="btn btn-secondary mt-3">
+            Annuler
+        </a>
+    </div>
+{% endblock %}
